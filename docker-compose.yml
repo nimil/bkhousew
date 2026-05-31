@@ -1,0 +1,13 @@
+services:
+  housewatch:
+    build: .
+    container_name: housewatch
+    ports:
+      - "8765:8765"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./.env:/app/.env
+    environment:
+      - TZ=Asia/Shanghai
+    restart: unless-stopped
